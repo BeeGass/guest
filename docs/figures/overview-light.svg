@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">How guest will work</title>
+<desc id="d">Files go from your machine to a host. The host is a house. Each guest has a room and a disk of its own above a shared base that nobody can change. The host's own files, services and accounts are behind a wall. Guests reach the internet, but not the network at home. Output, ports and edits come back. Of a guest that has left, nothing is there.</desc>
+<rect width="880" height="400" rx="6" fill="#ffffff"/>
+<rect x="38" y="128" width="152" height="98" rx="8" fill="#f1f2f4"/>
+<rect x="38" y="128" width="152" height="98" rx="8" fill="none" stroke="#c2c2c2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="158" font-size="12" fill="#191919" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">$ guest pi5 \</text>
+<text x="66" y="175" font-size="12" fill="#191919" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">-- cargo test</text>
+<text x="52" y="201" font-size="12" fill="#191919" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">pi5</text>
+<text x="88" y="201" font-size="12" fill="#191919" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">passed</text>
+<path d="M30 236 H198 L206 246 H22 Z" fill="none" stroke="#c2c2c2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="114" y="274" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">your machine</text>
+<text x="114" y="292" font-size="12" fill="#666666" text-anchor="middle">the project as it is now</text>
+<path d="M222 166 L322 166" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315 161.1 L322 166 L315 170.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="272" y="154" font-size="13" fill="#191919" text-anchor="middle">your files</text>
+<path d="M322 206 L222 206" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229 210.9 L222 206 L229 201.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="272" y="226" font-size="13" fill="#191919" text-anchor="middle">output, ports,</text>
+<text x="272" y="243" font-size="13" fill="#191919" text-anchor="middle">edits</text>
+<path d="M320 114 L515 26 L710 114 M340 105 V376 H690 V105" fill="none" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="515" y="76" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">the host</text>
+<text x="515" y="95" font-size="12" fill="#666666" text-anchor="middle">any Linux you can reach with SSH</text>
+<rect x="352" y="126" width="102" height="104" rx="6" fill="#dbeafc"/>
+<text x="403" y="154" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">cargo test</text>
+<text x="403" y="173" font-size="12" fill="#666666" text-anchor="middle">goes by itself</text>
+<rect x="364" y="190" width="78" height="8" rx="4" fill="#ffffff"/>
+<rect x="364" y="190" width="27.3" height="8" rx="4" fill="#257de0"/>
+<text x="403" y="217" font-size="12" fill="#666666" text-anchor="middle">its own disk</text>
+<rect x="464" y="126" width="102" height="104" rx="6" fill="#dbeafc"/>
+<text x="515" y="154" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">a shell</text>
+<text x="515" y="173" font-size="12" fill="#666666" text-anchor="middle">stays for days</text>
+<rect x="476" y="190" width="78" height="8" rx="4" fill="#ffffff"/>
+<rect x="476" y="190" width="46.8" height="8" rx="4" fill="#257de0"/>
+<text x="515" y="217" font-size="12" fill="#666666" text-anchor="middle">its own disk</text>
+<rect x="576" y="126" width="102" height="104" rx="6" fill="none" stroke="#c2c2c2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="627" y="174" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">has left</text>
+<text x="627" y="193" font-size="12" fill="#666666" text-anchor="middle">nothing remains</text>
+<rect x="352" y="240" width="326" height="30" rx="6" fill="#f1f2f4"/>
+<text x="515" y="259.5" font-size="12" fill="#666666" text-anchor="middle">one base for all, which nobody can change</text>
+<path d="M341 284 L689 284" fill="none" stroke="#f47230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="515" y="324" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">the host's own files, services and accounts</text>
+<text x="515" y="343" font-size="12" fill="#666666" text-anchor="middle">out of reach for every guest</text>
+<path d="M700 150 L766 150" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M759 145.1 L766 150 L759 154.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M828 150 A26 26 0 1 1 776 150 A26 26 0 1 1 828 150 M776 150 H828 M802 124 C786 138 786 162 802 176 C818 162 818 138 802 124" fill="none" stroke="#257de0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="802" y="198" font-size="13" fill="#191919" text-anchor="middle">the internet</text>
+<path d="M700 268 L744 268" fill="none" stroke="#f47230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750 252 L750 284" fill="none" stroke="#f47230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M802 258 L802 270" fill="none" stroke="#c2c2c2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M782 280 L782 270 L822 270 L822 280" fill="none" stroke="#c2c2c2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="794" y="244" width="16" height="14" rx="3" fill="none" stroke="#c2c2c2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="774" y="280" width="16" height="14" rx="3" fill="none" stroke="#c2c2c2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="814" y="280" width="16" height="14" rx="3" fill="none" stroke="#c2c2c2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="802" y="316" font-size="13" fill="#191919" text-anchor="middle">everything nearby</text>
+<text x="802" y="334" font-size="12" fill="#666666" text-anchor="middle">home, other machines</text>
+</svg>

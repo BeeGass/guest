@@ -1,0 +1,91 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new commit in a pull request ends the checks of the one before it.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  program:
+    name: Program on ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: Linux, machine: ubuntu-26.04 }
+          - { system: Linux ARM, machine: ubuntu-26.04-arm }
+          - { system: macOS, machine: macos-26 }
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The Rust in rust-toolchain.toml
+        run: rustup toolchain install
+      - name: Formatting
+        run: cargo fmt --all --check
+      - name: Lints
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Tests, with every example in the documentation
+        run: |
+          git --version
+          cargo test --workspace --locked
+      - name: The figures show the results
+        run: cargo run --package figures --locked -- --check
+      # Yes and no are both fine here. No answer at all is not.
+      - name: Ask this very machine
+        run: cargo run --package guest --locked -- ask here || [ $? = 1 ]
+
+  oldest:
+    name: Oldest Rust
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tests with the version that Cargo.toml promises
+        run: |
+          version=$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' Cargo.toml)
+          rustup toolchain install "$version" --profile minimal
+          cargo "+$version" test --workspace --locked
+
+  package:
+    name: Nix package, style and links
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - name: Package, style and links
+        run: nix flake check --print-build-logs
+      - name: It runs
+        run: nix run . -- reach 1.1.1.1
+
+  design:
+    name: Models and proofs
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - name: All checks of the design
+        run: nix develop --command tools/check.sh --record 4
+      - name: They report what is in the repository
+        run: git diff --exit-code results

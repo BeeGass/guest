@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A hole that somebody could use
+    url: https://github.com/BeeGass/guest/security/advisories/new
+    about: Please report it privately, so that a fix can be prepared before others learn of it.

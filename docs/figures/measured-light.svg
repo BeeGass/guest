@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 258" width="880" height="258" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">Measured before anything was built</title>
+<desc id="d">Each of these numbers decided something. The blue one is the way the design takes.</desc>
+<rect width="880" height="258" rx="6" fill="#ffffff"/>
+<text x="24" y="36" font-size="18" fill="#191919" font-weight="600">Measured before anything was built</text>
+<text x="24" y="59" font-size="13" fill="#666666">Each of these numbers decided something. The blue one is the way the design takes.</text>
+<text x="24" y="102" font-size="13" fill="#191919" font-weight="600">A kernel of its own</text>
+<text x="24" y="120" font-size="12" fill="#666666">programs for it, on 64-bit ARM</text>
+<text x="24" y="150" font-size="12" fill="#666666">QEMU, the usual choice</text>
+<rect x="24" y="157" width="180" height="14" rx="4" fill="#c2c2c2"/>
+<rect x="24" y="157" width="6" height="14" rx="0" fill="#c2c2c2"/>
+<text x="212" y="168.5" font-size="13" fill="#191919">1,614 MB</text>
+<text x="24" y="202" font-size="12" fill="#666666">crosvm</text>
+<rect x="24" y="209" width="12" height="14" rx="4" fill="#257de0"/>
+<rect x="24" y="209" width="6" height="14" rx="0" fill="#257de0"/>
+<text x="44" y="220.5" font-size="13" fill="#191919">108 MB</text>
+<text x="312" y="102" font-size="13" fill="#191919" font-weight="600">The history comes along</text>
+<text x="312" y="120" font-size="12" fill="#666666">Git data of a large project</text>
+<text x="312" y="150" font-size="12" fill="#666666">everything there ever was</text>
+<rect x="312" y="157" width="180" height="14" rx="4" fill="#c2c2c2"/>
+<rect x="312" y="157" width="6" height="14" rx="0" fill="#c2c2c2"/>
+<text x="500" y="168.5" font-size="13" fill="#191919">81 MB</text>
+<text x="312" y="202" font-size="12" fill="#666666">all commits, today's contents</text>
+<rect x="312" y="209" width="31.1" height="14" rx="4" fill="#257de0"/>
+<rect x="312" y="209" width="6" height="14" rx="0" fill="#257de0"/>
+<text x="351.1" y="220.5" font-size="13" fill="#191919">14 MB</text>
+<text x="600" y="102" font-size="13" fill="#191919" font-weight="600">A service that leaks memory</text>
+<text x="600" y="120" font-size="12" fill="#666666">until a Raspberry Pi has restarted it</text>
+<text x="600" y="150" font-size="12" fill="#666666">with a soft limit below the hard one</text>
+<rect x="600" y="157" width="180" height="14" rx="4" fill="#c2c2c2"/>
+<rect x="600" y="157" width="6" height="14" rx="0" fill="#c2c2c2"/>
+<text x="788" y="168.5" font-size="13" fill="#191919">57 s</text>
+<text x="600" y="202" font-size="12" fill="#666666">with the hard limit alone</text>
+<rect x="600" y="209" width="25.3" height="14" rx="4" fill="#257de0"/>
+<rect x="600" y="209" width="6" height="14" rx="0" fill="#257de0"/>
+<text x="633.3" y="220.5" font-size="13" fill="#191919">8 s</text>
+</svg>

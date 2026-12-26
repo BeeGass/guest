@@ -1,0 +1,88 @@
+kind	part	checked	result	claim	steps	states
+model	Builds	all rules	holds	-	-	348490
+model	Edits	all rules	holds	-	-	929464
+model	Hands	all rules	holds	-	-	453720
+model	Life-prepared	all rules	holds	-	-	210079
+model	Life	all rules	holds	-	-	151732
+model	OneStore	all rules	holds	-	-	7605
+model	Run-ends	all rules	holds	-	-	4075
+model	Run	all rules	holds	-	-	103793
+proof	Addresses	allowed_iff	proven	-	-	-
+proof	Addresses	all_needed	proven	-	-	-
+proof	Addresses	private_networks	proven	-	-	-
+proof	Addresses	the_host_itself	proven	-	-	-
+proof	Addresses	tailnet	proven	-	-	-
+proof	Addresses	rented_server	proven	-	-	-
+proof	Addresses	public_names	proven	-	-	-
+proof	Addresses	how_many	proven	-	-	-
+proof	Builds	never_stale	proven	-	-	-
+proof	Builds	can_build	proven	-	-	-
+proof	Disk	stays_below	proven	-	-	-
+proof	Disk	without_promise	proven	-	-	-
+proof	Disk	three_at_once	proven	-	-	-
+proof	Edits	nothing_lost	proven	-	-	-
+proof	Edits	nothing_half_done	proven	-	-	-
+proof	Guests	nothing_left	proven	-	-	-
+proof	Guests	nothing_taken	proven	-	-	-
+proof	Guests	said_is_true	proven	-	-	-
+proof	Guests	can_run	proven	-	-	-
+proof	Layers	view_map	proven	-	-	-
+proof	Layers	never_shared	proven	-	-	-
+proof	Layers	not_the_machines	proven	-	-	-
+proof	Layers	any_numbers	proven	-	-	-
+rule	Builds	StampOnArrival	breaks	NeverStale	7	-
+rule	Builds	KeepOrder	breaks	NeverStale	7	-
+rule	Builds	AllAgain	breaks	NeverStale	12	-
+rule	Builds	TimeMovesOn	breaks	NeverStale	9	-
+rule	Builds	WaitForRun	breaks	NeverStale	8	-
+rule	Builds	StartAfresh	breaks	NeverStale	7	-
+rule	Builds	NoticeSetBack	breaks	NeverStale	13	-
+rule	Builds	DoNotWait	breaks	NeverStuck	4	-
+case	Builds	the case comes up	breaks	NeverSeen	7	-
+rule	Edits	SwapThenLook	breaks	NothingLost	7	-
+rule	Edits	DeleteAside	breaks	NothingLost	7	-
+rule	Edits	SetAside	breaks	NothingLost	7	-
+rule	Edits	OpenCounts	breaks	NothingLost	9	-
+rule	Edits	KeepAfterCut	breaks	NothingLost	6	-
+rule	Edits	EndFirst	breaks	NothingLost	6	-
+rule	Edits	KeepEdits	breaks	NothingLost	5	-
+rule	Edits	KeepFirst	breaks	NothingLost	6	-
+rule	Edits	SameHere	breaks	NothingLost	5	-
+case	Edits	the case comes up	breaks	NeverSeen	8	-
+rule	Hands	RememberSent	breaks	EditStays	10	-
+rule	Hands	OnlyWhatCame	breaks	ResultsStay	11	-
+rule	Hands	LookAtEnd	breaks	EditStays	11	-
+rule	Hands	LookAtStart	breaks	NoFalseAlarm	9	-
+rule	Hands	LookAtRuns	breaks	NoFalseAlarm	9	-
+rule	Hands	AskTheKernel	breaks	NoFalseAlarm	10	-
+rule	Hands	ClockBefore	breaks	EditStays	13	-
+rule	Hands	ClockAfter	breaks	EditStays	13	-
+case	Hands	the case comes up	breaks	NeverSeen	10	-
+rule	Life	LinkFirst	breaks	NothingTaken	7	-
+rule	Life	OneAtATime	breaks	NothingTaken	12	-
+rule	Life	FlushImage	breaks	NothingTaken	11	-
+rule	Life	MoveFirst	breaks	NothingTaken	14	-
+rule	Life	FlushLast	breaks	SaidIsTrue	14	-
+rule	Life	CleanAtStart	breaks	NothingLeft	3	-
+rule	Life	CleanerFirst	breaks	NothingLeft	4	-
+rule	Life	CleanerLast	breaks	NothingLeft	12	-
+case	Life	the case comes up	breaks	NeverSeen	16	-
+rule	OneStore	NameAll	breaks	NothingTaken	4	-
+rule	OneStore	NameFirst	breaks	NothingLeft	5	-
+rule	OneStore	MoveAside	breaks	NothingLeft	7	-
+rule	OneStore	TakePartial	breaks	NothingLeft	6	-
+rule	OneStore	CleanAtStart	breaks	NothingLeft	4	-
+case	OneStore	the case comes up	breaks	NeverSeen	5	-
+rule	Run-ends	AWeekAtMost	breaks	Answered or Goes	9	-
+rule	Run	Remember	breaks	AtMostOnce	11	-
+rule	Run	OnlyThisList	breaks	AtMostOnce	10	-
+rule	Run	JoinUnderLock	breaks	NeverStranded	5	-
+rule	Run	MarkInUse	breaks	NeverOnDamagedFiles	10	-
+rule	Run	LookBeforeAttach	breaks	NeverOnDamagedFiles	10	-
+rule	Run	FlushThenClear	breaks	NeverOnDamagedFiles	13	-
+rule	Run	WriteOutFirst	breaks	NeverKeptWaiting	8	-
+rule	Run	TakeOver	breaks	NeverOnDamagedFiles	9	-
+rule	Run	CountCut	breaks	NoGhost	4	-
+rule	Run	SaveFirst	breaks	SaidIsTrue	11	-
+rule	Run	KeepUntilSaved	breaks	NeverLost	7	-
+case	Run	the case comes up	breaks	NeverSeen	6	-

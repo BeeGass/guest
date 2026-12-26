@@ -1,0 +1,23 @@
+name: An idea, or an argument against a decision
+description: Something that guests should do, should not do, or should do in another way
+labels: [design]
+body:
+  - type: textarea
+    id: situation
+    attributes:
+      label: In which situation does it matter?
+      placeholder: I test the same project on three machines, and one of them is often switched off.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should happen instead?
+      description: If it goes against a decision in docs/design/decisions.md, say which one.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What speaks for it?
+      description: A measurement, a source, a step that a model does not know, or how another project does it.

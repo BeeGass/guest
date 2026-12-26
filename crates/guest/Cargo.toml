@@ -1,0 +1,15 @@
+[package]
+name = "guest"
+description = "A place for your code on another machine, for as long as it needs it"
+readme = "../../README.md"
+keywords = ["sandbox", "container", "ssh", "nix", "testing"]
+categories = ["command-line-utilities", "development-tools::testing"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true

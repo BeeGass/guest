@@ -1,0 +1,104 @@
+name: Release
+
+# Publishes the version in Cargo.toml, with programs for four kinds of machines. It is started by
+# hand: gh workflow run release.yml
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-musl, machine: ubuntu-26.04 }
+          - { target: aarch64-unknown-linux-musl, machine: ubuntu-26.04-arm }
+          - { target: x86_64-apple-darwin, machine: macos-26-intel }
+          - { target: aarch64-apple-darwin, machine: macos-26 }
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 15
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The Rust in rust-toolchain.toml
+        run: |
+          rustup toolchain install
+          rustup target add "$TARGET"
+      - name: Test
+        run: cargo test --workspace --locked --target "$TARGET"
+      - name: Build
+        run: cargo build --package guest --release --locked --target "$TARGET"
+      # The name is what a machine of this kind says about itself, so that the README can have one
+      # line that downloads the right file everywhere.
+      - name: Pack
+        run: |
+          mkdir out
+          cp "target/$TARGET/release/guest" README.md LICENSE out
+          out/guest --version
+          tar -czf "guest-$(uname -s)-$(uname -m).tar.gz" -C out guest README.md LICENSE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.target }}
+          path: guest-*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # the tag and the release
+      id-token: write # the signature that says which workflow built it
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          merge-multiple: true
+      - name: Four files and their checksums
+        run: |
+          [ "$(find . -maxdepth 1 -name 'guest-*.tar.gz' | wc -l)" = 4 ]
+          sha256sum guest-*.tar.gz | tee SHA256SUMS
+      # With a tag that is there already, the files would not be the ones of its commit. Git ends
+      # with 2 when there is none, and with something else when it could not look.
+      - name: This version is new
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml)
+          status=0
+          git ls-remote --exit-code --tags origin "refs/tags/v$version" || status=$?
+          [ "$status" = 2 ]
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: guest-*.tar.gz
+      # It cannot be changed afterwards, so every file has to be there when it is published. That is
+      # how gh does it: it makes a draft, adds the files, and only then publishes it.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml)
+          sed -n "/^## $version /,/^## /p" CHANGELOG.md | sed '/^## /d' >notes.md
+          grep -q . notes.md
+          cat >>notes.md <<END
+
+          ## Install
+
+          \`\`\`bash
+          nix profile add github:$GITHUB_REPOSITORY/v$version
+          cargo install --git https://github.com/$GITHUB_REPOSITORY --tag v$version --locked guest
+          \`\`\`
+
+          Or unpack the file for your machine, which is named after what \`uname -s\` and \`uname -m\` say. \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\` shows that it was built from this version.
+          END
+          gh release create "v$version" guest-*.tar.gz SHA256SUMS \
+            --target "$GITHUB_SHA" --title "guest $version" --notes-file notes.md

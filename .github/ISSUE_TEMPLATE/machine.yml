@@ -1,0 +1,33 @@
+name: A machine is judged wrongly
+description: guest ask says that a machine can have guests or cannot, and that is not true
+title: "ask: "
+labels: [machine]
+body:
+  - type: input
+    id: machine
+    attributes:
+      label: What kind of machine is it?
+      placeholder: Raspberry Pi 5 with 8 GB, Raspberry Pi OS 13
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: The output of guest ask --json for it
+      description: It has no address in it, only the name you gave. Change that if you like.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and how do you know?
+      placeholder: It says that erofs is missing, but sudo modprobe erofs works.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: The output of guest --version
+    validations:
+      required: true

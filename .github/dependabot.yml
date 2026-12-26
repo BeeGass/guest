@@ -1,0 +1,24 @@
+# Once a week, one pull request with everything that has a newer version: Rust in
+# rust-toolchain.toml, the packages in flake.lock, and the actions in the workflows. They come
+# together, because Nix has to know the version of Rust that the other file names. For Lean there
+# is workflows/versions.yml.
+version: 2
+multi-ecosystem-groups:
+  versions:
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+updates:
+  - package-ecosystem: rust-toolchain
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: versions
+  - package-ecosystem: nix
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: versions
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: versions

@@ -1,0 +1,8 @@
+/target
+/result
+.direnv/
+.DS_Store
+# What TLC leaves behind when a model is checked by hand.
+states/
+*_TTrace_*.tla
+*_TTrace_*.bin

@@ -1,0 +1,14 @@
+[package]
+name = "figures"
+description = "Draws the figures of this repository from what was checked"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+guest = { path = "../../crates/guest" }
+
+[lints]
+workspace = true

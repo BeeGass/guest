@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use guest or its models and proofs, please cite it as below."
+type: software
+title: "guest: A place for your code on another machine, for as long as it needs it"
+abstract: >-
+  Guest is a design for throwaway containers on any Linux machine that can be
+  reached over SSH, and a program that grows with it. Six models in TLA+ and
+  23 theorems in Lean 4 check that nothing of a container is left when it is
+  removed, that no command starts twice, that no edit is lost, that no
+  container can fill the disk of its host, and that code in it reaches the
+  internet and nothing nearby. The first version tells which machines can have
+  such containers, which files would travel there, and what they could reach.
+authors:
+  - family-names: Gass
+    given-names: Bryan
+    alias: BeeGass
+version: 0.1.0
+date-released: 2026-12-26
+license: MIT
+repository-code: "https://github.com/BeeGass/guest"
+keywords:
+  - containers
+  - sandbox
+  - ephemeral environments
+  - formal verification
+  - TLA+
+  - Lean 4
+  - NixOS
+  - Raspberry Pi

@@ -1,0 +1,15 @@
+system	Linux
+kernel	6.18.65
+machine	aarch64
+os	NixOS 26.11 (Axolotl)
+page	16384
+memory	16588800
+disk	976000000 33500000
+groups	cpuset cpu io memory pids rdma dmem
+accounts	64676
+systemd	260
+root	yes
+kvm	yes
+part	loop
+part	erofs
+part	overlay

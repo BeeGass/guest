@@ -1,0 +1,5 @@
+# A paragraph is one line, however long.
+MD013: false
+# A figure has two versions, one for light pages and one for dark ones.
+MD033:
+  allowed_elements: [picture, source, img]

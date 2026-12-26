@@ -1,0 +1,37 @@
+name: Versions
+
+# Opens an issue when there is a newer Lean, because Dependabot does not know it. It proposes
+# everything else by itself.
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  lean:
+    name: Lean
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare with the newest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          here=$(sed 's/.*://' lean-toolchain)
+          newest=$(gh api repos/leanprover/lean4/releases/latest --jq .tag_name)
+          echo "The proofs use Lean $here, and the newest release is $newest."
+          [ "$here" != "$newest" ] || exit 0
+
+          title="Lean $newest is out"
+          titles=$(gh issue list --state all --limit 1000 --json title --jq '.[].title')
+          ! grep -Fxq "$title" <<<"$titles" || exit 0
+          gh issue create --title "$title" --body \
+            "The proofs use $here. Change \`lean-toolchain\`, and run \`tools/check.sh --record\`."

@@ -1,0 +1,15 @@
+Welcome to old.example!
+system	Linux
+kernel	5.10.0-28-amd64
+machine	x86_64
+os	Debian GNU/Linux 11 (bullseye)
+page	4096
+memory	4015000
+disk	38700000 31900000
+groups	cpuset cpu io memory hugetlb pids rdma
+accounts	15600
+systemd	247
+root	yes
+part	loop
+part	erofs
+part	overlay
