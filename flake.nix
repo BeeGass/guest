@@ -91,7 +91,8 @@
           '';
           postCheck = "cargo run --offline --package figures -- --check";
         };
-        style = pkgs.runCommand "guest-style" { nativeBuildInputs = style pkgs; } ''
+        # lychee wants certificates, also when it does not ask any server.
+        style = pkgs.runCommand "guest-style" { nativeBuildInputs = style pkgs ++ [ pkgs.cacert ]; } ''
           cd ${self}
           nixfmt --check *.nix
           shfmt --diff tools/*.sh crates/guest/src/*.sh

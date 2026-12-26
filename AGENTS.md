@@ -27,10 +27,9 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo run -p figures -- --check
-tools/check.sh                    # when a model, a proof or the script changed; one or two minutes
 ```
 
-`nix flake check` runs the first four and also checks links, Markdown, scripts and workflows. It sees only files that Git knows, so `git add` a new one first. `nix develop --command <command>` has every tool.
+When a model, a proof or the script changed, also run `tools/check.sh`, which takes one or two minutes. `nix flake check` runs the four above and also checks links, Markdown, scripts and workflows. It sees only files that Git knows, so `git add` a new one first. `nix develop --command <command>` has every tool.
 
 ## Rules
 

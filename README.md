@@ -25,15 +25,23 @@ The name is what it is: **G**arbage-collected, **U**ser-namespaced, **E**phemera
 
 ## Install
 
+With [Nix](https://nixos.org/download/) and flakes:
+
 ```bash
-nix profile add github:BeeGass/guest                                   # with Nix and flakes
-cargo install --git https://github.com/BeeGass/guest --locked guest    # with Rust 1.88 or newer
+nix profile add github:BeeGass/guest
+```
+
+With [Rust](https://rustup.rs) 1.88 or newer:
+
+```bash
+cargo install --git https://github.com/BeeGass/guest --locked guest
 ```
 
 Or take the [finished program](https://github.com/BeeGass/guest/releases/latest) for Linux or macOS, on ARM or x86. It is one file of about half a megabyte, and uses only the `ssh` and `git` that you have. This puts it into the present folder, where it starts as `./guest`:
 
 ```bash
-curl -fsSL "https://github.com/BeeGass/guest/releases/latest/download/guest-$(uname -s)-$(uname -m).tar.gz" | tar -xzf - guest
+curl -fsSL "https://github.com/BeeGass/guest/releases/latest/download/guest-$(uname -s)-$(uname -m).tar.gz" |
+  tar -xzf - guest
 ```
 
 ## What it does today
@@ -101,7 +109,7 @@ What you will be able to rely on was checked before anything was built. It holds
 
 ## In numbers
 
-| | |
+| How many | Of what |
 | ---: | --- |
 | **50** | rules in 6 models. Without any one of them, something breaks |
 | **2,208,958** | different states searched, with power cuts and ended programs in between |

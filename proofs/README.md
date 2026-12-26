@@ -2,8 +2,10 @@
 
 Six files in [Lean 4](https://lean-lang.org), for what holds for any number of guests, edits and files, or for every address there is. They need nothing but Lean itself, in the version that [`lean-toolchain`](../lean-toolchain) names. No proof has a gap, and none uses more than Lean's three usual axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
+This prints which axioms each theorem of a file needs, and nothing else:
+
 ```bash
-lean proofs/Addresses.lean     # prints which axioms each theorem needs, and nothing else
+lean proofs/Addresses.lean
 ```
 
 | File | Theorem | What it says |

@@ -113,11 +113,18 @@ Here the packages of a guest go into the host's own store and are taken out agai
 
 ## Checking one by hand
 
+With all rules, nothing breaks:
+
 ```bash
 cd models
-tlc -workers 2 -deadlock Run.tla                        # all rules: nothing breaks
-sed 's/  TakeOver = TRUE/  TakeOver = FALSE/' Run.cfg > /tmp/Run.cfg
-tlc -deadlock -config /tmp/Run.cfg Run.tla              # without one: the shortest way to the damage
+tlc -workers 2 -deadlock Run.tla
 ```
 
-The second one ends with a list of numbered states. Each differs from the one before it by one step, and the last one breaks the claim that is named above the list.
+Without one of them, it finds the shortest way to the damage:
+
+```bash
+sed 's/  TakeOver = TRUE/  TakeOver = FALSE/' Run.cfg > /tmp/Run.cfg
+tlc -deadlock -config /tmp/Run.cfg Run.tla
+```
+
+This one ends with a list of numbered states. Each differs from the one before it by one step, and the last one breaks the claim that is named above the list.

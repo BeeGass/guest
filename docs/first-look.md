@@ -4,17 +4,25 @@ Five minutes with version 0.1.0. It looks, and changes nothing, neither on your 
 
 ## 1. Install it
 
+With Nix, from version 2.30 on:
+
 ```bash
-nix profile add github:BeeGass/guest                                   # with Nix and flakes
-cargo install --git https://github.com/BeeGass/guest --locked guest    # with Rust 1.88 or newer
+nix profile add github:BeeGass/guest
 ```
 
-Nix has to be 2.30 or newer, and there is no package for Macs with an Intel processor. If it complains about an experimental feature, flakes are switched off: add the line `experimental-features = nix-command flakes` to `~/.config/nix/nix.conf`.
+If it complains about an experimental feature, flakes are switched off: add the line `experimental-features = nix-command flakes` to `~/.config/nix/nix.conf`. There is no such package for Macs with an Intel processor.
+
+With Rust, from version 1.88 on:
+
+```bash
+cargo install --git https://github.com/BeeGass/guest --locked guest
+```
 
 Or take the [finished program](https://github.com/BeeGass/guest/releases/latest) for Linux or macOS, on ARM or x86. It is one file, and uses only the `ssh` and `git` that you have. This puts it into the present folder. Move it to a folder in your `PATH`, or write `./guest` instead of `guest` below:
 
 ```bash
-curl -fsSL "https://github.com/BeeGass/guest/releases/latest/download/guest-$(uname -s)-$(uname -m).tar.gz" | tar -xzf - guest
+curl -fsSL "https://github.com/BeeGass/guest/releases/latest/download/guest-$(uname -s)-$(uname -m).tar.gz" |
+  tar -xzf - guest
 ```
 
 ```console

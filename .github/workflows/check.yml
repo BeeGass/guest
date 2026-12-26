@@ -72,7 +72,7 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       - name: Package, style and links
-        run: nix flake check --print-build-logs
+        run: nix flake check --keep-going --print-build-logs
       - name: It runs
         run: nix run . -- reach 1.1.1.1
 
