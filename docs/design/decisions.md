@@ -13,7 +13,7 @@ What was decided, what was turned down, and what is still open. Each of these ca
 - **`sudo` on the host.** Without root there is no limit on addresses and writes, and code that breaks out would be the login's own account.
 - **The limits**: half of the memory, a tenth of the disk for one guest and a quarter for all that stay, no time limit.
 - **No guest is removed because the disk is full.** New runs wait instead, and somebody chooses who leaves.
-- **About half a gigabyte for the base stays on each prepared host**, so that a first run on a small machine starts in seconds.
+- **Prepared hosts keep a packed base.** The [trial base](trials.md#machines-and-method) took 680 MB, shared across guests.
 - **Edits that are not on your machine yet are kept for a week.** The other choice would be to delete them on time, and to lose an afternoon's work when the laptop was closed too early.
 - **Names come from 9.9.9.9.** Another public server can be set per host, or for one run with `--dns`.
 - **No hardware is offered unless the host names it.** On a Raspberry Pi 5, for example, one of the devices is the chip it starts from, and after a wrong write to it the machine has to be repaired with a memory card.
@@ -39,9 +39,15 @@ Four reviews went through the design. Most of what they suggested is in it. Thes
 - **Waiting until the clock has passed every time found in a guest.** One file with a date in the future would then block it for good. That the clock was set back is noticed directly.
 - **Reading a file twice to see whether somebody is still writing it.** A program can have it open and write much later. The kernel knows whether it does.
 
+## What the trials settled
+
+- **Keep the disk in a file.** In the [build comparison](trials.md#build-time), the time on each Pi was within 2.1% of the folder time. A fixed size also bounds a program that reserves space in one call.
+- **Keep Nix's own sandbox.** The prototype had to mount a separate view of `/proc` inside the container. With that in place, [a build with fallback disabled](trials.md#4-nix-in-a-container) ran on all five systems.
+- **Bring the tools to an ordinary Linux host.** [Debian and Ubuntu](trials.md#3-linux-without-preparation) ran the containers and recovered after power cuts. On Ubuntu the helper had to prepare the network namespace first.
+- **Offer a separate kernel on request.** Both Pis ran the same packed base with `crosvm`. The [extra time on the Pi 4](trials.md#5-a-kernel-of-its-own) matters even before sending a project. The network helper must pass a full download check with its filters in place.
+
 ## Open
 
-- **Nix's own sandbox inside the container.** One review expects that it does not work, because `/proc` is partly covered there. `systemd-nspawn` leaves an uncovered one for this very purpose (*theirs*). The [fourth trial](trials.md) decides.
-- **What a disk in a file costs in a real build on a small machine.** The first trial shows it.
-- **Whether everything works together on a Debian and an Ubuntu that were not prepared.** Their kernels have what is needed (*theirs*). The third trial shows the rest.
+- **Isolation.** Review the additional process mount, and repeat the complete blocked-address test with the newer virtual machine network helper on both Pis.
+- **Automatic removal.** Check that the downloader keeps its cache with the guest and that every expected exit is quiet on a host that reports failed units. Repeat the [removal tests](trials.md#what-has-to-be-true-at-the-end) without manual intervention.
 - **Left to whoever builds it**: the form of the protocol, how free account numbers are found, how guests go together with a job scheduler such as Slurm, and the wording of messages.

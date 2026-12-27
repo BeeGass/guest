@@ -15,7 +15,7 @@ In the program, which looks and changes nothing:
 - A machine that `guest ask` talks to, or a file that `guest pack` looks at, can make it do something else: run a program, change a file, or steer the terminal with an answer or a name. The settings of a repository are such a file.
 - It changes anything at all, here or there.
 
-In the design, from which nothing has been built yet:
+The same reporting process covers the [design and prototype trials](docs/design/trials.md). Examples include
 
 - a way for code in a guest to the files, services or accounts of the host, or to the network around it
 - a way to fill the host's disk, or to leave something behind

@@ -4,7 +4,8 @@ Everything that one can notice, newest first. Each line has its date, and versio
 
 ## Unreleased
 
-Nothing yet.
+- 2026-12-26 -- Recorded the [six prototype trials](docs/design/trials.md), including container and virtual machine timings, power loss, network failures and cleanup. Updated the design with the results.
+- 2026-12-26 -- Corrected the Pi examples and test answers to the NixOS 26.05 version the machines reported.
 
 ## 0.1.0 (2026-12-26)
 

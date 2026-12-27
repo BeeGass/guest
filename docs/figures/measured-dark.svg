@@ -1,37 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 258" width="880" height="258" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
-<title id="t">Measured before anything was built</title>
-<desc id="d">Each of these numbers decided something. The blue one is the way the design takes.</desc>
-<rect width="880" height="258" rx="6" fill="#0d1117"/>
-<text x="24" y="36" font-size="18" fill="#efefef" font-weight="600">Measured before anything was built</text>
-<text x="24" y="59" font-size="13" fill="#9c9c9c">Each of these numbers decided something. The blue one is the way the design takes.</text>
-<text x="24" y="102" font-size="13" fill="#efefef" font-weight="600">A kernel of its own</text>
-<text x="24" y="120" font-size="12" fill="#9c9c9c">programs for it, on 64-bit ARM</text>
-<text x="24" y="150" font-size="12" fill="#9c9c9c">QEMU, the usual choice</text>
-<rect x="24" y="157" width="180" height="14" rx="4" fill="#4b535d"/>
-<rect x="24" y="157" width="6" height="14" rx="0" fill="#4b535d"/>
-<text x="212" y="168.5" font-size="13" fill="#efefef">1,614 MB</text>
-<text x="24" y="202" font-size="12" fill="#9c9c9c">crosvm</text>
-<rect x="24" y="209" width="12" height="14" rx="4" fill="#338ced"/>
-<rect x="24" y="209" width="6" height="14" rx="0" fill="#338ced"/>
-<text x="44" y="220.5" font-size="13" fill="#efefef">108 MB</text>
-<text x="312" y="102" font-size="13" fill="#efefef" font-weight="600">The history comes along</text>
-<text x="312" y="120" font-size="12" fill="#9c9c9c">Git data of a large project</text>
-<text x="312" y="150" font-size="12" fill="#9c9c9c">everything there ever was</text>
-<rect x="312" y="157" width="180" height="14" rx="4" fill="#4b535d"/>
-<rect x="312" y="157" width="6" height="14" rx="0" fill="#4b535d"/>
-<text x="500" y="168.5" font-size="13" fill="#efefef">81 MB</text>
-<text x="312" y="202" font-size="12" fill="#9c9c9c">all commits, today's contents</text>
-<rect x="312" y="209" width="31.1" height="14" rx="4" fill="#338ced"/>
-<rect x="312" y="209" width="6" height="14" rx="0" fill="#338ced"/>
-<text x="351.1" y="220.5" font-size="13" fill="#efefef">14 MB</text>
-<text x="600" y="102" font-size="13" fill="#efefef" font-weight="600">A service that leaks memory</text>
-<text x="600" y="120" font-size="12" fill="#9c9c9c">until a Raspberry Pi has restarted it</text>
-<text x="600" y="150" font-size="12" fill="#9c9c9c">with a soft limit below the hard one</text>
-<rect x="600" y="157" width="180" height="14" rx="4" fill="#4b535d"/>
-<rect x="600" y="157" width="6" height="14" rx="0" fill="#4b535d"/>
-<text x="788" y="168.5" font-size="13" fill="#efefef">57 s</text>
-<text x="600" y="202" font-size="12" fill="#9c9c9c">with the hard limit alone</text>
-<rect x="600" y="209" width="25.3" height="14" rx="4" fill="#338ced"/>
-<rect x="600" y="209" width="6" height="14" rx="0" fill="#338ced"/>
-<text x="633.3" y="220.5" font-size="13" fill="#efefef">8 s</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 474" width="880" height="474" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">Container starts in the prototype</title>
+<desc id="d">Milliseconds until the first command finished, with the base and disk ready. Each dot marks the median of ten starts.</desc>
+<rect width="880" height="474" rx="6" fill="#0d1117"/>
+<text x="24" y="36" font-size="18" fill="#efefef" font-weight="600">Container starts in the prototype</text>
+<text x="24" y="59" font-size="13" fill="#9c9c9c">Milliseconds until the first command finished, with the base and disk ready. Each dot marks the median of ten starts.</text>
+<text x="219" y="91" font-size="12" fill="#9c9c9c" text-anchor="middle">0</text>
+<path d="M219 102 L219 236" fill="none" stroke="#262c34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="282" y="91" font-size="12" fill="#9c9c9c" text-anchor="middle">100</text>
+<path d="M282 102 L282 236" fill="none" stroke="#262c34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="345" y="91" font-size="12" fill="#9c9c9c" text-anchor="middle">200</text>
+<path d="M345 102 L345 236" fill="none" stroke="#262c34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="408" y="91" font-size="12" fill="#9c9c9c" text-anchor="middle">300</text>
+<path d="M408 102 L408 236" fill="none" stroke="#262c34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="471" y="91" font-size="12" fill="#9c9c9c" text-anchor="middle">400</text>
+<path d="M471 102 L471 236" fill="none" stroke="#262c34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="534" y="91" font-size="12" fill="#9c9c9c" text-anchor="middle">500</text>
+<path d="M534 102 L534 236" fill="none" stroke="#262c34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="597" y="91" font-size="12" fill="#9c9c9c" text-anchor="middle">600</text>
+<path d="M597 102 L597 236" fill="none" stroke="#262c34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="660" y="91" font-size="12" fill="#9c9c9c" text-anchor="middle">700</text>
+<path d="M660 102 L660 236" fill="none" stroke="#262c34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="91" font-size="12" fill="#9c9c9c">Host</text>
+<text x="92" y="91" font-size="12" fill="#9c9c9c">Network</text>
+<text x="748" y="91" font-size="12" fill="#9c9c9c" text-anchor="end">Median</text>
+<text x="856" y="91" font-size="12" fill="#9c9c9c" text-anchor="end">Range</text>
+<text x="24" y="122.5" font-size="13" fill="#efefef" font-weight="600">Pi 5</text>
+<text x="92" y="122.5" font-size="13" fill="#efefef">Off</text>
+<path d="M299.6 118 L326.1 118" fill="none" stroke="#338ced" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="313.8" cy="118" r="6" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="748" y="122.5" font-size="13" fill="#efefef" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" text-anchor="end">150.5</text>
+<text x="856" y="122.5" font-size="12" fill="#9c9c9c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" text-anchor="end">128 to 170</text>
+<text x="24" y="156.5" font-size="13" fill="#efefef" font-weight="600">Pi 5</text>
+<text x="92" y="156.5" font-size="13" fill="#efefef">On</text>
+<path d="M307.8 152 L328.6 152" fill="none" stroke="#338ced" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="316" cy="152" r="6" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="748" y="156.5" font-size="13" fill="#efefef" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" text-anchor="end">154</text>
+<text x="856" y="156.5" font-size="12" fill="#9c9c9c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" text-anchor="end">141 to 174</text>
+<text x="24" y="190.5" font-size="13" fill="#efefef" font-weight="600">Pi 4</text>
+<text x="92" y="190.5" font-size="13" fill="#efefef">Off</text>
+<path d="M538.4 186 L607.1 186" fill="none" stroke="#338ced" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="562.4" cy="186" r="6" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="748" y="190.5" font-size="13" fill="#efefef" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" text-anchor="end">545</text>
+<text x="856" y="190.5" font-size="12" fill="#9c9c9c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" text-anchor="end">507 to 616</text>
+<text x="24" y="224.5" font-size="13" fill="#efefef" font-weight="600">Pi 4</text>
+<text x="92" y="224.5" font-size="13" fill="#efefef">On</text>
+<path d="M567.4 220 L638 220" fill="none" stroke="#338ced" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="589.4" cy="220" r="6" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="748" y="224.5" font-size="13" fill="#efefef" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" text-anchor="end">588</text>
+<text x="856" y="224.5" font-size="12" fill="#9c9c9c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" text-anchor="end">553 to 665</text>
+<path d="M24 254 L856 254" fill="none" stroke="#262c34" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="289" font-size="17" fill="#efefef" font-weight="600">Three earlier measurements</text>
+<text x="24" y="318" font-size="13" fill="#efefef" font-weight="600">A kernel of its own</text>
+<text x="24" y="336" font-size="12" fill="#9c9c9c">programs for it, on 64-bit ARM</text>
+<text x="24" y="366" font-size="12" fill="#9c9c9c">QEMU, the usual choice</text>
+<rect x="24" y="373" width="180" height="14" rx="4" fill="#4b535d"/>
+<rect x="24" y="373" width="6" height="14" rx="0" fill="#4b535d"/>
+<text x="212" y="384.5" font-size="13" fill="#efefef">1,614 MB</text>
+<text x="24" y="418" font-size="12" fill="#9c9c9c">crosvm</text>
+<rect x="24" y="425" width="12" height="14" rx="4" fill="#338ced"/>
+<rect x="24" y="425" width="6" height="14" rx="0" fill="#338ced"/>
+<text x="44" y="436.5" font-size="13" fill="#efefef">108 MB</text>
+<text x="312" y="318" font-size="13" fill="#efefef" font-weight="600">The history comes along</text>
+<text x="312" y="336" font-size="12" fill="#9c9c9c">Git data of a large project</text>
+<text x="312" y="366" font-size="12" fill="#9c9c9c">everything there ever was</text>
+<rect x="312" y="373" width="180" height="14" rx="4" fill="#4b535d"/>
+<rect x="312" y="373" width="6" height="14" rx="0" fill="#4b535d"/>
+<text x="500" y="384.5" font-size="13" fill="#efefef">81 MB</text>
+<text x="312" y="418" font-size="12" fill="#9c9c9c">all commits, today's contents</text>
+<rect x="312" y="425" width="31.1" height="14" rx="4" fill="#338ced"/>
+<rect x="312" y="425" width="6" height="14" rx="0" fill="#338ced"/>
+<text x="351.1" y="436.5" font-size="13" fill="#efefef">14 MB</text>
+<text x="600" y="318" font-size="13" fill="#efefef" font-weight="600">A service that leaks memory</text>
+<text x="600" y="336" font-size="12" fill="#9c9c9c">until a Raspberry Pi has restarted it</text>
+<text x="600" y="366" font-size="12" fill="#9c9c9c">with a soft limit below the hard one</text>
+<rect x="600" y="373" width="180" height="14" rx="4" fill="#4b535d"/>
+<rect x="600" y="373" width="6" height="14" rx="0" fill="#4b535d"/>
+<text x="788" y="384.5" font-size="13" fill="#efefef">57 s</text>
+<text x="600" y="418" font-size="12" fill="#9c9c9c">with the hard limit alone</text>
+<rect x="600" y="425" width="25.3" height="14" rx="4" fill="#338ced"/>
+<rect x="600" y="425" width="6" height="14" rx="0" fill="#338ced"/>
+<text x="633.3" y="436.5" font-size="13" fill="#efefef">8 s</text>
 </svg>

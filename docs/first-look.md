@@ -37,12 +37,12 @@ Use names from `~/.ssh/config`, or `user@server`, or `here` for the machine you 
 ```console
 $ guest ask pi5 pi4
 pi5  can have guests
-     Linux 6.18.65, NixOS 26.11 (Axolotl), aarch64
+     Linux 6.18.65, NixOS 26.05 (Yarara), aarch64
      disk     999 GB, 34 GB used: 99 GB for one guest, 7 at the same time
      memory   8.4 GB for all guests together
      kernel   a guest can have one of its own
 pi4  can have guests
-     Linux 6.18.65, NixOS 26.11 (Axolotl), aarch64
+     Linux 6.18.65, NixOS 26.05 (Yarara), aarch64
      disk     242 GB, 9.2 GB used: 24 GB for one guest, 7 at the same time
      memory   2.0 GB for all guests together
      kernel   a guest can have one of its own

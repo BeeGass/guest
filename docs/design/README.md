@@ -57,7 +57,7 @@ Good projects solve parts of this already. For this one job `guest` has to be at
 2. **Into folders, with limits set by the file system (quotas).** Btrfs, XFS and ext4 each have their own kind, some others have none, and on ext4 it can only be switched on while the disk is not in use (*theirs*). On a machine that is already running, that is no way.
 3. **Onto a disk of its own for every guest (chosen).** It is one file with a file system in it, always ext4, whatever the host itself uses. The kernel holds the code to its size, however it goes about it, and tells it that the disk is full, as on any machine. To flush the disk is to flush one file, to remove it is to delete one, and a virtual machine can use it as it is.
 
-What the third way costs: a write passes two file systems instead of one. Small pieces written directly to a fast server disk get 223 MiB/s this way instead of 399, and 274 instead of 1,246 when many are written at once (*theirs*). A build is different, because nothing in a guest waits for the disk: a kernel whose source was read through such a file took 154 s to build, against 156 s without it (*theirs*). What it costs on a Raspberry Pi is measured in the [first trial](trials.md).
+A write to a disk in a file passes through two file systems. Small pieces written directly to a fast server disk get 223 MiB/s this way instead of 399, and 274 instead of 1,246 when many are written at once (*theirs*). In the [build trial](trials.md#build-time), the mean times for a disk and a folder were 26.9 and 27.4 seconds on a Raspberry Pi 5, and 109.1 and 111.4 seconds on a Raspberry Pi 4 (*measured*).
 
 ## The rest of it
 
@@ -71,5 +71,5 @@ What the third way costs: a write passes two file systems instead of one. Small 
 | [Results](results.md) | What comes back: output, ports, files, edits |
 | [Comparison](comparison.md) | How do other projects do it, and what has this to beat? |
 | [Decisions](decisions.md) | What was decided, what was turned down, and what is still open? |
-| [Trials](trials.md) | What has to be tried before it is built, and what has to be true at the end? |
+| [Trials](trials.md) | What worked on the five systems, what failed, and what must the finished program do? |
 | [Sources](sources.md) | Where do the facts come from? |

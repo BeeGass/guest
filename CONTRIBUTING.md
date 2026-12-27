@@ -89,7 +89,7 @@ What you contribute is under the [MIT licence](LICENSE), like everything else he
 ### What gets in
 
 - The program has no dependencies and no `unsafe`, and stays small enough to read. A dependency needs a good reason.
-- It only ever looks, until the [trials](docs/design/trials.md) are done.
+- Version 0.1.0 only looks. Keep measurements from the [prototype trials](docs/design/trials.md) distinct from results for the released program.
 - A mistake that is corrected gets a test that would have found it.
 
 ## Make a release

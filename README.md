@@ -17,7 +17,7 @@ Code often has to run on a machine that it was not written on. `guest` is made t
 </picture>
 
 > [!IMPORTANT]
-> **Where this stands.** The design is written down, and the parts in which a mistake is hard to see are checked by machines. Version 0.1.0 does what needs no trust: it tells you which machines can have guests, what would travel there, and what code could reach from there. It looks, and changes nothing. Running code in a guest is not built yet. Six [trials](docs/design/trials.md) on real machines decide the last open points first.
+> **Version 0.1.0 only looks.** It tells you which machines can have guests, what files would travel there and which addresses code could reach. Running code in a guest is planned. A throwaway prototype tested the design on two Raspberry Pis, a Mac, Debian and Ubuntu. [Results of all six trials](docs/design/trials.md).
 
 The name is what it is: **G**arbage-collected, **U**ser-namespaced, **E**phemeral **S**andboxes for **T**esting. A good guest brings its own things, stays in its room, and leaves the place as it was. The machine that it stays on has always been called the host.
 
@@ -51,12 +51,12 @@ curl -fsSL "https://github.com/BeeGass/guest/releases/latest/download/guest-$(un
 ```console
 $ guest ask pi5 pi4
 pi5  can have guests
-     Linux 6.18.65, NixOS 26.11 (Axolotl), aarch64
+     Linux 6.18.65, NixOS 26.05 (Yarara), aarch64
      disk     999 GB, 34 GB used: 99 GB for one guest, 7 at the same time
      memory   8.4 GB for all guests together
      kernel   a guest can have one of its own
 pi4  can have guests
-     Linux 6.18.65, NixOS 26.11 (Axolotl), aarch64
+     Linux 6.18.65, NixOS 26.05 (Yarara), aarch64
      disk     242 GB, 9.2 GB used: 24 GB for one guest, 7 at the same time
      memory   2.0 GB for all guests together
      kernel   a guest can have one of its own
@@ -144,11 +144,13 @@ Along this curve, neighbouring addresses stay neighbours. Fifteen blocks are clo
 
 Every guest has a disk of its own, which is one file, and counts as full while something runs in it. [All limits](docs/design/limits.md).
 
-### Measured first
+### On two Raspberry Pis
+
+With a network and the base already in place, the prototype finished its first command in **154 ms on a Pi 5** and **588 ms on a Pi 4** (medians of ten starts each). The same offline build took about 27 and 109 seconds. On both machines the mean build time with a disk in a file was within 2.1% of the time in a folder. [Measurements and limits of the comparison](docs/design/trials.md#build-time).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/measured-dark.svg">
-  <img alt="Three measurements. The programs for a kernel of its own take 108 MB with crosvm instead of 1,614 MB with QEMU. The Git data of a large project take 14 MB instead of 81. A service that leaks memory is restarted after 8 seconds, instead of 57 with a soft limit." src="docs/figures/measured-light.svg">
+  <img alt="Median prototype container start times offline and with networking were 150.5 and 154 ms on the Pi 5, 545 and 588 ms on the Pi 4. Earlier measurements compare VM tools (1,614 and 108 MB), Git data (81 and 14 MB) and service restarts (57 and 8 seconds)." src="docs/figures/measured-light.svg">
 </picture>
 
 Eleven projects that solve parts of this were studied first. `guest` has to be at least as good as each of them at what it does best. [The comparison](docs/design/comparison.md).

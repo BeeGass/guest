@@ -15,6 +15,8 @@ It can grow to a tenth of the host's disk, and to 5 GB on hosts where a tenth is
 
 The file takes only the space that is used, and the space of deleted files is given back when the disk is put away. When it is full, the program inside is told so, as on any full disk, and nothing else on the host notices, not even when a program reserves all the space there is.
 
+For a new, sparse file whose contents are known to be zero, the [disk trial](trials.md#space-and-recovery) used a 64 MiB journal and `assume_storage_prezeroed=1`. The empty 99 GiB disk on the Pi 5 took 5,308 KiB, compared with 70,840 KiB with the same journal and ordinary initialisation (*measured*). The test sizes here are binary units. The limits that `guest ask` prints use decimal GB.
+
 ## The disks of all guests
 
 <picture>
@@ -30,7 +32,7 @@ The disk of the host is looked at every ten seconds. If it gets 80% full because
 
 ## Writing to the disk
 
-Where a host starts from a memory card, guests write at most 12 MB/s to it, which can be set. Programs inside may ask for data to be written safely to the disk, and that does nothing (`--suppress-sync`), which makes installing packages faster.
+Where a host starts from a memory card, guests share a configurable write limit of 12 MB/s. With a container writing as fast as it could through a disk in a file, the Pi 4's card recorded 11,614 KiB/s over 20 seconds (*measured*). The design uses `--suppress-sync` to avoid waiting for a disk flush on each request from a program inside.
 
 Damage from a power cut is dealt with once and for the whole guest: its disk carries a mark as long as it is attached. If the mark is still there at the next use, the guest gets a new disk, and everything that was installed or built is made again. The mark is read before the disk is attached, because attaching a disk repairs it and takes the mark away.
 
@@ -49,5 +51,5 @@ Each of them is necessary (*proven*). A command waits only for the second, and t
 - **Memory.** All guests on a host together get half of it, and no swap. Every run carries that limit itself, so that Node and Java, which look for one, adapt to it. A run that wants more is ended, and the result says that it was the memory. There is no softer limit below the hard one, because with it a service that leaks hung for 57 seconds before it was restarted, and without it for 8 (*measured*).
 - **Processor.** Guests only get what the host's services leave.
 - **Heat.** While the host is at 72 °C or more, guests lose an eighth of the processor every ten seconds, and they get it back in the same steps when it has cooled down. So after 80 seconds at the latest nothing of them runs any more (*expected*). A Raspberry Pi 4 on all four cores needs three minutes to get to 75 °C (*measured*). The result says when this happened, and the temperature can be set.
-- **Tools that prepared hosts keep ready.** `uv`, Python, `rustup`, Node with `pnpm`, a C compiler, `make`, `cmake`, `git` and `curl`, about 950 MB together (*measured* without `pnpm`), and about half of that in the packed file (*expected*). They are in the base, which is declared, so they are part of the system and not remains. Go, Lean and others are fetched when a project needs them, and go with the guest. Their exact addresses in Nix's public store are known beforehand, so nothing has to be worked out on a small machine.
+- **Tools that prepared hosts keep ready.** The [trial base](trials.md#machines-and-method) included `uv`, Python, `rustup`, Node with `pnpm`, a C compiler, `make`, `cmake`, `git`, `curl` and the trial tools. It took 1,489 MiB unpacked and 680 MB packed (*measured*). The base is part of the declared system. A Rust toolchain, Go, Lean and other tools are fetched when a project needs them and go with the guest.
 - **Versions.** When a project asks for another version than the one that is there, the language's own version manager downloads it into the guest: `uv` for Python, `rustup`, `elan` for Lean, `fnm` for Node, and Go does it by itself.

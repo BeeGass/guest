@@ -51,6 +51,8 @@ guest ask me@old.example && echo ready
 | `loop`, `erofs`, `overlay` | The disk of a guest is a file, its base is a packed folder, and the two are stacked |
 | 5 GB on a local disk, below 80% of it | A guest gets a tenth of the disk, or what is left if that is less. With less than 5 GB, most projects could not even be built. Any file system will do |
 
-The kernels of Debian 12 and 13, Ubuntu 24.04, Fedora, Arch and Raspberry Pi OS have what is needed (*theirs*). On Raspberry Pi OS the limit for memory has to be switched on first, as above. NixOS and Ubuntu 26.04 have everything (*measured*). Whether it also works together on a Debian and an Ubuntu is what the [third trial](design/trials.md) is for.
+The kernels of Debian 12 and 13, Ubuntu 24.04, Fedora, Arch and Raspberry Pi OS have what is needed (*theirs*). On Raspberry Pi OS the limit for memory has to be switched on first, as above. NixOS and Ubuntu 26.04 passed the host checks (*measured*).
 
-What will come along by itself: the helper, which is one file for ARM or x86 and always has the same version as the `guest` on your machine, and the programs that it uses for containers, their network and their disks. Where they are missing, a Nix in one file of 17 to 19 MB fetches them from the public cache, 65 to 66 MB with checked signatures (*measured*). The machine does not get a `/nix` from this. All of it will be in `/var/lib/guest`, except for one systemd unit in `/etc/systemd/system` that cleans up when the machine starts.
+In the [prototype trials](design/trials.md#3-linux-without-preparation), Debian 13 and Ubuntu 24.04.5 ran containers without a Nix installation. Ubuntu needed the helper to prepare the network namespace. A public HTTPS request worked even where unprivileged `ping` failed.
+
+The planned helper will travel with the command and fetch the programs it needs into a private store. The trial used the full systemd package for `systemd-nspawn`. The minimal package lacked that program. The host will keep the tools under `/var/lib/guest` until the last guest leaves, with one cleanup unit in `/etc/systemd/system` for restarts.

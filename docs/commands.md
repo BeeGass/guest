@@ -42,7 +42,7 @@ It opens one SSH connection to each, with your own settings, and hands [a short 
 ```console
 $ guest ask pi4
 pi4  can have guests
-     Linux 6.18.65, NixOS 26.11 (Axolotl), aarch64
+     Linux 6.18.65, NixOS 26.05 (Yarara), aarch64
      disk     242 GB, 9.2 GB used: 24 GB for one guest, 7 at the same time
      memory   2.0 GB for all guests together
      kernel   a guest can have one of its own
@@ -61,7 +61,7 @@ With `--json` there is one line per machine:
 
 ```console
 $ guest ask --json pi4
-{"machine":"pi4","can":true,"missing":[],"system":"Linux","kernel":"6.18.65","os":"NixOS 26.11 (Axolotl)","processor":"aarch64","page":4096,"systemd":260,"memory":2009708544,"disk":{"size":242176000000,"used":9297920000,"limit":193740800000,"guest":24217600000,"at_once":7,"stay":60544000000},"own_kernel":true}
+{"machine":"pi4","can":true,"missing":[],"system":"Linux","kernel":"6.18.65","os":"NixOS 26.05 (Yarara)","processor":"aarch64","page":4096,"systemd":260,"memory":2009708544,"disk":{"size":242176000000,"used":9297920000,"limit":193740800000,"guest":24217600000,"at_once":7,"stay":60544000000},"own_kernel":true}
 ```
 
 | Field | Type | Meaning |

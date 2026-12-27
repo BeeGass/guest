@@ -6,6 +6,7 @@
 | get a machine ready for guests | [Get a host ready](hosts.md) | How-to |
 | look up a command, an option or an exit code | [Commands](commands.md) | Reference |
 | know how guests will work, and why like this | [The design](design/README.md) | Explanation |
+| see startup and build times, failures and cleanup on the test machines | [Six trials](design/trials.md) | Reference |
 | know what is proven, and what is not | [Verification](verification.md) | Explanation |
 | look up a rule of a model or a theorem | [Models](../models/README.md), [Proofs](../proofs/README.md) | Reference |
 | change something | [Contributing](../CONTRIBUTING.md) | How-to |
@@ -16,8 +17,8 @@
 | --- | --- |
 | `guest ask`, `guest pack`, `guest reach` | They work. They look, and change nothing |
 | The design of a run, its limits and its removal | Written down. Where the order of steps matters, models and proofs have checked it |
-| Six [trials](design/trials.md) on real machines, which decide the last open points | Not done yet |
-| Running code in a guest | Not built yet. It comes after the trials |
+| Six [trials](design/trials.md) with a throwaway prototype | Measured on two Raspberry Pis, Debian, Ubuntu and a Mac running Linux under Lima |
+| Running code in a guest | Planned. The [acceptance tests](design/trials.md#what-has-to-be-true-at-the-end) describe what the program must do |
 
 ## Terms
 
