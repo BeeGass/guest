@@ -43,9 +43,13 @@ model() {
       ;;
     *) sed "s/^  $what = TRUE\$/  $what = FALSE/" "$settings" >"$scratch/$module.cfg" ;;
   esac
-  (cd "$scratch" && JAVA_TOOL_OPTIONS=-Xmx1500m nice -n 15 \
-    tlc "${options[@]}" -deadlock "$module.tla") \
-    >"$scratch/out" 2>&1 || code=$?
+  # TLC 1.7.4 extracts standard modules by name. A second process can truncate one mid-read.
+  mkdir "$scratch/tmp"
+  (
+    cd "$scratch" || exit 1
+    JAVA_TOOL_OPTIONS='-Xmx1500m -Djava.io.tmpdir=./tmp' nice -n 15 \
+      tlc "${options[@]}" -deadlock "$module.tla"
+  ) >"$scratch/out" 2>&1 || code=$?
   case $code in
     0)
       found=holds
